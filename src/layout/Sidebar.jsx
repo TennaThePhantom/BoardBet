@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { NavLink } from "react-router-dom";
 import {
 	Menu as MenuIcon,
 	Heart,
@@ -40,7 +41,7 @@ const MENU_CONFIG = [
 		id: "games",
 		title: "GAMES",
 		items: [
-			{ label: "New Releases", icon: Sparkles },
+			{ label: "New Releases", icon: Sparkles, path: "/new-releases" },
 			{ label: "Classic Games", icon: Gem },
 			{ label: "BoardBet Originals", icon: Flame },
 			{ label: "Only On BoardBet", icon: Zap },
@@ -147,7 +148,16 @@ export default function SideBar() {
       ${isCollapsed ? "px-0 h-12 w-12 rounded-xl mx-auto" : "px-3 h-11 justify-start rounded-lg"} 
       ${isSubItem ? "min-h-0 h-10 mt-1 bg-base-300/50" : ""}`;
 
-		const InteractiveElement = (
+		const InteractiveElement = item.path ? (
+			<NavLink
+				to={item.path}
+				className={({ isActive }) =>
+					isActive ? `${buttonClass} bg-base-content/15 text-base-content` : buttonClass
+				}
+			>
+				{itemContent}
+			</NavLink>
+		) : (
 			<button
 				onClick={() => (hasSubItems ? toggleAccordion(item.label) : null)}
 				className={buttonClass}

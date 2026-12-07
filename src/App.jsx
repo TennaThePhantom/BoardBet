@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import SideBar from "./layout/Sidebar";
 import Navbar from "./layout/Navbar";
 import Home from "./pages/HomePage";
+import NewReleasesPage from "./pages/NewReleasesPage";
 
 function App() {
 	return (
@@ -16,6 +17,7 @@ function App() {
 
 				<Routes>
 					<Route path="/" element={<Home />} />
+					<Route path="/new-releases" element={<NewReleasesPage />} />
 				</Routes>
 			</div>
 		</div>

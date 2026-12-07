@@ -1,0 +1,19 @@
+import React from "react";
+import GamesPageHeader from "../components/GamesPageHeader";
+import SearchBar from "../components/Searchbar";
+import GamesGrid from "../components/GamesGrid";
+const NewReleasesPage = () => {
+	return (
+		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+			<GamesPageHeader
+				title="New Releases"
+				description="Discover the latest board games that have just hit the market! Explore new releases from top developers and find your next favorite game."
+				imageUrl={"/new_releases_page_image.jpeg"}
+			/>
+			<SearchBar/>
+			<GamesGrid/>
+		</main>
+	);
+};
+
+export default NewReleasesPage;
