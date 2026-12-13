@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
 	return (
@@ -7,11 +8,11 @@ export default function Navbar() {
 			className="w-full h-16 bg-base-200 flex items-center px-12 border-b border-base-content/5 z-10"
 		>
 			{/* Left side - Brand Logo */}
-			<div className="flex items-center shrink-0 cursor-pointer">
+			<Link to="/" className="flex items-center shrink-0 cursor-pointer">
 				<h1 className="text-3xl font-black italic tracking-tighter text-white select-none">
 					BoardBet
 				</h1>
-			</div>
+			</Link>
 
 			{/* Right side - Authentication Buttons */}
 			<div className="flex items-center gap-4 shrink-0 ml-[60%]">
