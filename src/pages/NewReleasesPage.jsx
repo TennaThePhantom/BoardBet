@@ -2,6 +2,9 @@ import React from "react";
 import GamesPageHeader from "../components/GamesPageHeader";
 import SearchBar from "../components/Searchbar";
 import GamesGrid from "../components/GamesGrid";
+import BoardGameLeaderboard from "../components/BoardGameLeaderboard";
+import NewReleasesFAQ from "../components/FAQComponents/newReleasesFAQ";
+import Footer from "../layout/Footer";
 const NewReleasesPage = () => {
 	return (
 		<main className="flex-1 overflow-y-auto space-y-8 p-4">
@@ -12,6 +15,8 @@ const NewReleasesPage = () => {
 			/>
 			<SearchBar/>
 			<GamesGrid/>
+			<BoardGameLeaderboard/>
+			<NewReleasesFAQ/>
 		</main>
 	);
 };

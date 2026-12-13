@@ -5,7 +5,6 @@ import TrendingGames from "../layout/TrendingGames";
 import BoardBetOriginals from "../layout/BoardBetOriginals";
 import TopWinners from "../layout/TopWinners";
 import BoardGameLeaderboard from "../components/BoardGameLeaderboard";
-import Footer from "../layout/Footer";
 
 const HomePage = () => {
 	return (
@@ -17,7 +16,6 @@ const HomePage = () => {
 			<BoardBetOriginals />
 			<TopWinners />
 			<BoardGameLeaderboard />
-			<Footer />
 		</main>
 	);
 };

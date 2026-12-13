@@ -268,8 +268,8 @@ export default function GamesGrid({ games = MOCK_GAMES }) {
 				</div>
 			</div>
 
-			{/* Responsive 8-Column Game Grid */}
-			<div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-3 gap-y-5">
+			{/* Responsive 7-Column Game Grid */}
+			<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-x-3 gap-y-5">
 				{filteredAndSortedGames.map((game) => (
 					<div key={game.id} className="group cursor-pointer flex flex-col">
 						{/* Game Card */}
