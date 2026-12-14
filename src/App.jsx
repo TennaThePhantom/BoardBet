@@ -4,6 +4,14 @@ import SideBar from "./layout/Sidebar";
 import Navbar from "./layout/Navbar";
 import Home from "./pages/HomePage";
 import NewReleasesPage from "./pages/NewReleasesPage";
+import ClassicGamesPage from "./pages/ClassicGamesPage";
+import BoardBetOriginalsPage from "./pages/BoardBetOriginalsPage";
+import OnlyOnBoardBetPage from "./pages/OnlyOnBoardBetPage";
+import HasbroGamesPage from "./pages/HasbroGamesPage";
+import CardGamesPage from "./pages/CardGamesPage";
+import DiceGamesPage from "./pages/DiceGamesPage";
+import StrategyGamesPage from "./pages/StrategyGamesPage";
+import PartyGamesPage from "./pages/PartyGamesPage";
 import Footer from "./layout/Footer";
 
 function App() {
@@ -23,6 +31,14 @@ function App() {
 						<Routes>
 							<Route path="/" element={<Home />} />
 							<Route path="/new-releases" element={<NewReleasesPage />} />
+							<Route path="/classic-games" element={<ClassicGamesPage />} />
+							<Route path="/boardbet-originals" element={<BoardBetOriginalsPage />} />
+							<Route path="/only-on-boardbet" element={<OnlyOnBoardBetPage />} />
+							<Route path="/hasbro-games" element={<HasbroGamesPage />} />
+							<Route path="/card-games" element={<CardGamesPage />} />
+							<Route path="/dice-games" element={<DiceGamesPage />} />
+							<Route path="/strategy-games" element={<StrategyGamesPage />} />
+							<Route path="/party-games" element={<PartyGamesPage />} />
 						</Routes>
 					</div>
 				</main>

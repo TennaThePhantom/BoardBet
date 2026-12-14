@@ -1,0 +1,24 @@
+import React from "react";
+import GamesPageHeader from "../components/GamesPageHeader";
+import SearchBar from "../components/Searchbar";
+import GamesGrid from "../components/GamesGrid";
+import BoardGameLeaderboard from "../components/BoardGameLeaderboard";
+import FAQBoardBetOriginals from "../components/FAQComponents/FAQBoardBetOriginals";
+import Footer from "../layout/Footer";
+const BoardBetOriginalsPage = () => {
+	return (
+		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+			<GamesPageHeader
+				title="BoardBet Originals"
+				description="Explore games designed in-house by the BoardBet studio. Fresh mechanics, original art and features built from the ground up for online play."
+				imageUrl={"/board_bet_originals_page_image.webp"}
+			/>
+			<SearchBar/>
+			<GamesGrid/>
+			<BoardGameLeaderboard/>
+			<FAQBoardBetOriginals/>
+		</main>
+	);
+};
+
+export default BoardBetOriginalsPage;
