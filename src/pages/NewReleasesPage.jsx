@@ -7,7 +7,7 @@ import NewReleasesFAQ from "../components/FAQComponents/newReleasesFAQ";
 import Footer from "../layout/Footer";
 const NewReleasesPage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8 md:p-2 lg:p-4">
 			<GamesPageHeader
 				title="New Releases"
 				description="Discover the latest board games that have just hit the market! Explore new releases from top developers and find your next favorite game."

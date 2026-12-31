@@ -108,7 +108,7 @@ export default function BoardGameLeaderboard() {
 			case "Monopoly":
 				return <Home size={16} className="text-base-content/60" />;
 			case "Risk":
-				return;
+				return <Map size={16} className="text-base-content/60" />;
 			case "Catan":
 				return <Hexagon size={16} className="text-base-content/60" />;
 			default:
@@ -117,12 +117,12 @@ export default function BoardGameLeaderboard() {
 	};
 
 	return (
-		<div className="w-full max-w-7xl mx-auto p-4 md:p-6 bg-transparent" data-theme="dim" >
+		<div className="w-full max-w-7xl mx-auto py-4 sm:p-4 md:p-6 bg-transparent" data-theme="dim" >
 			{/* Toggle Buttons Container */}
-			<div className="inline-flex bg-black/20 rounded-full p-1 mb-6">
+			<div className="inline-flex max-w-full bg-black/20 rounded-full p-1 mb-4 md:mb-6">
 				<button
 					onClick={() => setActiveTab("bets")}
-					className={`px-5 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+					className={`min-h-11 md:min-h-0 px-4 sm:px-5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
 						activeTab === "bets"
 							? "bg-[#2f4553] text-white shadow-sm"
 							: "text-base-content/60 hover:bg-white/5 hover:text-white"
@@ -132,29 +132,30 @@ export default function BoardGameLeaderboard() {
 				</button>
 				<button
 					onClick={() => setActiveTab("monopoly")}
-					className={`px-5 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+					className={`min-h-11 md:min-h-0 px-4 sm:px-5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
 						activeTab === "monopoly"
 							? "bg-[#2f4553] text-white shadow-sm"
 							: "text-base-content/60 hover:bg-white/5 hover:text-white"
 					}`}
 				>
-					Monopoly Leaderboard
+					<span className="hidden sm:inline">Monopoly </span>Leaderboard
 				</button>
 			</div>
 
 			{/* Table Container */}
 			<div className="w-full overflow-x-auto custom-scrollbar pb-4">
-				{/* border-separate and border-spacing-y-1 recreate the spacing between rows from your MUI code */}
-				<table className="w-full min-w-[800px] border-separate border-spacing-y-1 text-sm text-left">
+				{/* border-separate and border-spacing-y-1 recreate the spacing between rows from your MUI code.
+				    Columns hide progressively instead of forcing a min-width: User < sm, Time & Opponent < lg. */}
+				<table className="w-full border-separate border-spacing-y-1 text-[13px] sm:text-sm text-left">
 					{/* Header */}
 					<thead>
 						<tr className="bg-black/60 text-base-content/60">
-							<th className="py-3 px-4 font-semibold rounded-l-lg">Game</th>
-							<th className="py-3 px-4 font-semibold">User</th>
-							<th className="py-3 px-4 font-semibold">Time</th>
-							<th className="py-3 px-4 font-semibold text-right">Bet</th>
-							<th className="py-3 px-4 font-semibold">Opponent</th>
-							<th className="py-3 px-4 font-semibold text-right rounded-r-lg">
+							<th className="py-2.5 sm:py-3 px-2.5 sm:px-4 font-semibold rounded-l-lg">Game</th>
+							<th className="py-2.5 sm:py-3 px-2.5 sm:px-4 font-semibold hidden sm:table-cell">User</th>
+							<th className="py-3 px-4 font-semibold hidden lg:table-cell">Time</th>
+							<th className="py-2.5 sm:py-3 px-2.5 sm:px-4 font-semibold text-right">Bet</th>
+							<th className="py-3 px-4 font-semibold hidden lg:table-cell">Opponent</th>
+							<th className="py-2.5 sm:py-3 px-2.5 sm:px-4 font-semibold text-right rounded-r-lg">
 								Result
 							</th>
 						</tr>
@@ -168,15 +169,15 @@ export default function BoardGameLeaderboard() {
 								className="bg-white/5 hover:bg-white/10 transition-colors cursor-pointer group"
 							>
 								{/* Game */}
-								<td className="py-3 px-4 rounded-l-lg">
-									<div className="flex items-center gap-2 font-semibold text-white">
-										{getGameIcon(row.game)}
-										<span>{row.game}</span>
+								<td className="py-2.5 sm:py-3 px-2.5 sm:px-4 rounded-l-lg">
+									<div className="flex items-center gap-1.5 sm:gap-2 font-semibold text-white min-w-0">
+										<span className="shrink-0 flex">{getGameIcon(row.game)}</span>
+										<span className="truncate">{row.game}</span>
 									</div>
 								</td>
 
 								{/* User */}
-								<td className="py-3 px-4">
+								<td className="py-2.5 sm:py-3 px-2.5 sm:px-4 hidden sm:table-cell">
 									<div className="flex items-center gap-2 text-white">
 										{row.user === "Hidden" ? (
 											<Shield size={14} className="text-base-content/80" />
@@ -190,25 +191,25 @@ export default function BoardGameLeaderboard() {
 								</td>
 
 								{/* Time */}
-								<td className="py-3 px-4 text-base-content/60">{row.time}</td>
+								<td className="py-3 px-4 text-base-content/60 hidden lg:table-cell">{row.time}</td>
 
 								{/* Bet */}
-								<td className="py-3 px-4">
-									<div className="flex items-center justify-end gap-1.5 text-white font-semibold">
+								<td className="py-2.5 sm:py-3 px-2.5 sm:px-4">
+									<div className="flex items-center justify-end gap-1 sm:gap-1.5 text-white font-semibold whitespace-nowrap">
 										<span>{formatCurrency(row.bet)}</span>
-										<div className="w-4 h-4 rounded-full bg-[#00e701] flex items-center justify-center text-black shrink-0">
-											<DollarSign size={10} strokeWidth={3} />
+										<div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#00e701] flex items-center justify-center text-black shrink-0">
+											<DollarSign size={9} strokeWidth={3} />
 										</div>
 									</div>
 								</td>
 
 								{/* Opponent */}
-								<td className="py-3 px-4 text-base-content/60">
+								<td className="py-3 px-4 text-base-content/60 hidden lg:table-cell">
 									{row.opponent}
 								</td>
 
 								{/* Result/Profit */}
-								<td className="py-3 px-4 text-right rounded-r-lg">
+								<td className="py-2.5 sm:py-3 px-2.5 sm:px-4 text-right rounded-r-lg whitespace-nowrap">
 									<span
 										className={`font-bold ${row.profit >= 0 ? "text-[#00e701]" : "text-[#ff4d4d]"}`}
 									>
@@ -222,20 +223,6 @@ export default function BoardGameLeaderboard() {
 				</table>
 			</div>
 
-			{/* Scrollbar hidden styles for horizontal scroll on mobile */}
-			<style
-				dangerouslySetInnerHTML={{
-					__html: `
-            .custom-scrollbar::-webkit-scrollbar {
-              display: none;
-            }
-            .custom-scrollbar {
-              -ms-overflow-style: none;
-              scrollbar-width: none;
-            }
-          `,
-				}}
-			/>
 		</div>
 	);
 }

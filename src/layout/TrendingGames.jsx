@@ -142,20 +142,6 @@ export default function TrendingGames() {
 				))}
 			</div>
 
-			{/* Hide the scrollbar cleanly but allow scrolling */}
-			<style
-				dangerouslySetInnerHTML={{
-					__html: `
-            .custom-scrollbar::-webkit-scrollbar {
-              display: none;
-            }
-            .custom-scrollbar {
-              -ms-overflow-style: none;
-              scrollbar-width: none;
-            }
-          `,
-				}}
-			/>
 		</div>
 	);
 }

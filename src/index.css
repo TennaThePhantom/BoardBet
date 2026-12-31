@@ -2,3 +2,21 @@
 @plugin "daisyui" {
   themes: dim --default;
 }
+
+@layer base {
+  /* Safety net only — root causes are fixed in the components.
+     `clip` (not `hidden`) so body doesn't become a scroll container. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Hide scrollbars while keeping scroll (sidebar nav, carousels, tables) */
+.custom-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

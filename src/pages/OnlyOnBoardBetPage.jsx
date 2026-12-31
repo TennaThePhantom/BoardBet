@@ -7,7 +7,7 @@ import FAQOnlyOnBoardBet from "../components/FAQComponents/FAQOnlyOnBoardBet";
 import Footer from "../layout/Footer";
 const OnlyOnBoardBetPage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8 md:p-2 lg:p-4">
 			<GamesPageHeader
 				title="Only On BoardBet"
 				description="Discover exclusive titles, special editions and limited-time modes you won't find anywhere else. These games are only playable on BoardBet."

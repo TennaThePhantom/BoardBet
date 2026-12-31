@@ -164,7 +164,7 @@ export default function NewReleasesFAQ() {
 	const [isExpanded, setIsExpanded] = useState(false);
 
 	return (
-		<article className="w-full max-w-4xl mx-auto bg-base-300 rounded-box p-8 text-sm leading-relaxed text-base-content">
+		<article className="w-full max-w-4xl mx-auto bg-base-300 rounded-box p-5 md:p-8 text-sm leading-relaxed break-words text-base-content">
 			<div
 				id="new-releases-faq-content"
 				className={`relative space-y-8 ${

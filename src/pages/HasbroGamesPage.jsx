@@ -7,7 +7,7 @@ import FAQHasbroGames from "../components/FAQComponents/FAQHasbroGames";
 import Footer from "../layout/Footer";
 const HasbroGamesPage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8 md:p-2 lg:p-4">
 			<GamesPageHeader
 				title="Hasbro Games"
 				description="Play family favourites from Hasbro online. Trade properties, solve mysteries and conquer the world with friends wherever they are."

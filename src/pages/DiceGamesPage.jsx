@@ -7,7 +7,7 @@ import FAQDiceGames from "../components/FAQComponents/FAQDiceGames";
 import Footer from "../layout/Footer";
 const DiceGamesPage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8 md:p-2 lg:p-4">
 			<GamesPageHeader
 				title="Dice Games"
 				description="Roll the dice and test your luck. Explore roll-and-writes, push-your-luck thrillers and quick dice duels for every kind of player."

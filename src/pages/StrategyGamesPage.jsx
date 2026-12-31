@@ -7,7 +7,7 @@ import FAQStrategyGames from "../components/FAQComponents/FAQStrategyGames";
 import Footer from "../layout/Footer";
 const StrategyGamesPage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8 md:p-2 lg:p-4">
 			<GamesPageHeader
 				title="Strategy Games"
 				description="Plan, build and outsmart your opponents. Dive into eurogames, area-control battles and sprawling civilisation epics that reward a sharp mind."

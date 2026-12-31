@@ -7,7 +7,7 @@ import FAQBoardBetOriginals from "../components/FAQComponents/FAQBoardBetOrigina
 import Footer from "../layout/Footer";
 const BoardBetOriginalsPage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8 md:p-2 lg:p-4">
 			<GamesPageHeader
 				title="BoardBet Originals"
 				description="Explore games designed in-house by the BoardBet studio. Fresh mechanics, original art and features built from the ground up for online play."

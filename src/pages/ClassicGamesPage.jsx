@@ -7,7 +7,7 @@ import FAQClassicGames from "../components/FAQComponents/FAQClassicGames";
 import Footer from "../layout/Footer";
 const ClassicGamesPage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8 md:p-2 lg:p-4">
 			<GamesPageHeader
 				title="Classic Games"
 				description="Play the timeless board games everyone knows and loves. From chess and checkers to backgammon and Mahjong, find a classic for every kind of player."

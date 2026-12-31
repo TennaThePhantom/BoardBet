@@ -176,7 +176,7 @@ export default function GamesGrid({ games = MOCK_GAMES }) {
 	return (
 		<div className="w-full max-w-6xl mx-auto py-6 bg-transparent">
 			{/* Filter & Sort Toolbar */}
-			<div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+			<div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-6">
 				{/* Left: Filter by Publisher */}
 				<div className="flex items-center gap-3">
 					<div className="flex items-center gap-1.5 text-sm font-semibold text-base-content/70">
@@ -188,7 +188,7 @@ export default function GamesGrid({ games = MOCK_GAMES }) {
 						<div
 							tabIndex={0}
 							role="button"
-							className="btn btn-sm h-9 px-3.5 bg-base-200/80 hover:bg-base-200 border border-base-content/10 hover:border-primary/40 text-base-content font-semibold rounded-lg flex items-center gap-2 normal-case transition-all"
+							className="btn btn-sm h-11 md:h-9 px-3.5 bg-base-200/80 hover:bg-base-200 border border-base-content/10 hover:border-primary/40 text-base-content font-semibold rounded-lg flex items-center gap-2 normal-case transition-all"
 						>
 							<span>
 								{selectedPublisher === "All Publishers"
@@ -237,7 +237,7 @@ export default function GamesGrid({ games = MOCK_GAMES }) {
 						<div
 							tabIndex={0}
 							role="button"
-							className="btn btn-sm h-9 px-3.5 bg-base-200/80 hover:bg-base-200 border border-base-content/10 hover:border-primary/40 text-base-content font-semibold rounded-lg flex items-center gap-2 normal-case transition-all"
+							className="btn btn-sm h-11 md:h-9 px-3.5 bg-base-200/80 hover:bg-base-200 border border-base-content/10 hover:border-primary/40 text-base-content font-semibold rounded-lg flex items-center gap-2 normal-case transition-all"
 						>
 							<span>{selectedSort}</span>
 							<ChevronDown size={15} className="text-base-content/60" />
@@ -269,7 +269,7 @@ export default function GamesGrid({ games = MOCK_GAMES }) {
 			</div>
 
 			{/* Responsive 7-Column Game Grid */}
-			<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-x-3 gap-y-5">
+			<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-x-3 gap-y-5">
 				{filteredAndSortedGames.map((game) => (
 					<div key={game.id} className="group cursor-pointer flex flex-col">
 						{/* Game Card */}

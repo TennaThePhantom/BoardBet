@@ -8,7 +8,7 @@ import BoardGameLeaderboard from "../components/BoardGameLeaderboard";
 
 const HomePage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8">
 			<Banner />
 			<GameCategories />
 			<SearchBar />

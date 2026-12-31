@@ -71,19 +71,19 @@ export default function TopWinners() {
 		<div className="w-full max-w-6xl mx-auto py-6">
 			{/* Header Section */}
 			<div className="flex items-center justify-between mb-4 px-1">
-				<div className="flex items-center gap-2">
+				<div className="flex items-center gap-2 min-w-0">
 					<Trophy size={20} className="text-white" />
-					<h2 className="text-xl font-bold text-white tracking-wide">
+					<h2 className="text-lg sm:text-xl font-bold text-white tracking-wide">
 						Top Winners of the Day
 					</h2>
 				</div>
 
 				{/* Navigation Arrows */}
 				<div className="flex gap-2">
-					<button className="p-1 text-base-content/40 hover:text-white transition-colors disabled:opacity-50">
+					<button className="p-1 min-w-11 min-h-11 md:min-w-0 md:min-h-0 flex items-center justify-center text-base-content/40 hover:text-white transition-colors disabled:opacity-50">
 						<ChevronLeft size={20} />
 					</button>
-					<button className="p-1 text-base-content/40 hover:text-white transition-colors">
+					<button className="p-1 min-w-11 min-h-11 md:min-w-0 md:min-h-0 flex items-center justify-center text-base-content/40 hover:text-white transition-colors">
 						<ChevronRight size={20} />
 					</button>
 				</div>
@@ -94,17 +94,17 @@ export default function TopWinners() {
 				{TOP_WINNERS.map((winner) => (
 					<div
 						key={winner.rank}
-						className="flex-none w-[360px] p-5 rounded-2xl bg-base-200 border border-base-content/5 flex justify-between gap-4 shadow-sm"
+						className="flex-none w-[min(360px,85vw)] p-4 sm:p-5 rounded-2xl bg-base-200 border border-base-content/5 flex justify-between gap-4 shadow-sm"
 					>
 						{/* Left Column: Text Info */}
-						<div className="flex flex-col h-full flex-1">
+						<div className="flex flex-col h-full flex-1 min-w-0">
 							{/* Rank Badge */}
 							<div className="w-6 h-6 rounded bg-white text-base-300 flex items-center justify-center font-bold text-sm mb-4">
 								{winner.rank}
 							</div>
 
 							{/* User & Game Info */}
-							<h3 className="text-xl font-bold text-white leading-none mb-1.5 truncate pr-2">
+							<h3 className="text-lg sm:text-xl font-bold text-white leading-none mb-1.5 truncate pr-2">
 								{winner.username}
 							</h3>
 							<p className="text-[13px] text-[#8b9bb4] mb-4">
@@ -125,7 +125,7 @@ export default function TopWinners() {
 						{/* Right Column: Game Image & Initial Badge */}
 						<div className="relative shrink-0 mt-4">
 							{/* Game Icon Background Container */}
-							<div className="w-28 h-28 rounded-2xl bg-gradient-to-b from-[#289bd6] to-[#125881] flex items-center justify-center shadow-inner">
+							<div className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-b from-[#289bd6] to-[#125881] flex items-center justify-center shadow-inner">
 								{winner.isEmoji ? (
 									<span className="text-5xl drop-shadow-md">{winner.icon}</span>
 								) : (
@@ -159,20 +159,6 @@ export default function TopWinners() {
 				</defs>
 			</svg>
 
-			{/* Scrollbar hidden styles */}
-			<style
-				dangerouslySetInnerHTML={{
-					__html: `
-            .custom-scrollbar::-webkit-scrollbar {
-              display: none;
-            }
-            .custom-scrollbar {
-              -ms-overflow-style: none;
-              scrollbar-width: none;
-            }
-          `,
-				}}
-			/>
 		</div>
 	);
 }

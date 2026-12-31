@@ -5,7 +5,7 @@ export default function Banner() {
 		<div className="w-full max-w-6xl mx-auto rounded-2xl overflow-hidden shadow-2xl relative border border-base-content/5 bg-[#0f212e]">
 			{/* Background Image Container */}
 			<div
-				className="w-full aspect-[2.85/1] bg-cover bg-center flex flex-col justify-center items-center relative p-6 md:p-8"
+				className="w-full aspect-[2.85/1] bg-cover bg-center flex flex-col justify-center items-center relative px-4 py-8 sm:p-6 md:p-8"
 				style={{
 					backgroundImage: `linear-gradient(to right, rgba(15, 33, 46, 0.4), rgba(15, 33, 46, 0.1)), url('watermarked_img_10968368198904337822.jpg')`,
 				}}

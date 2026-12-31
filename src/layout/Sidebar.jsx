@@ -1,90 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
-import {
-	Menu as MenuIcon,
-	Heart,
-	History,
-	Users,
-	Sparkles,
-	Gem,
-	Flame,
-	Zap,
-	Gamepad2,
-	Spade,
-	Dices,
-	Swords,
-	PartyPopper,
-	Gift,
-	FileText,
-	Newspaper,
-	Calendar,
-	Handshake,
-	ShieldCheck,
-	Headset,
-	HelpCircle,
-	MessageSquare,
-	Lock,
-	ChevronDown,
-} from "lucide-react";
+import { Menu as MenuIcon, Gamepad2, ChevronDown } from "lucide-react";
+import { MENU_CONFIG } from "./navConfig";
 
-const MENU_CONFIG = [
-	{
-		id: "top",
-		title: null,
-		items: [
-			{ label: "Favorites", icon: Heart },
-			{ label: "Recent", icon: History },
-			{ label: "Custom Lobbies", icon: Users },
-		],
-	},
-	{
-		id: "games",
-		title: "GAMES",
-		items: [
-			{ label: "New Releases", icon: Sparkles, path: "/new-releases" },
-			{ label: "Classic Games", icon: Gem, path: "/classic-games" },
-			{ label: "BoardBet Originals", icon: Flame, path: "/boardbet-originals" },
-			{ label: "Only On BoardBet", icon: Zap, path: "/only-on-boardbet" },
-			{ label: "Hasbro Games", icon: Gamepad2, path: "/hasbro-games" },
-			{ label: "Card Games", icon: Spade, path: "/card-games" },
-			{ label: "Dice Games", icon: Dices, path: "/dice-games" },
-			{ label: "Strategy Games", icon: Swords, path: "/strategy-games" },
-			{ label: "Party Games", icon: PartyPopper, path: "/party-games" },
-		],
-	},
-	{
-		id: "second",
-		title: null,
-		items: [
-			{
-				label: "Promotions",
-				icon: Gift,
-				subItems: [{ label: "Coming soon", icon: Lock }],
-			},
-			{ label: "Blog", icon: FileText },
-			{ label: "News", icon: Newspaper },
-			{ label: "Events", icon: Calendar },
-		],
-	},
-	{
-		id: "third",
-		title: null,
-		items: [
-			{
-				label: "Sponsorships",
-				icon: Handshake,
-				subItems: [{ label: "Coming soon", icon: Lock }],
-			},
-			{ label: "Responsible Gaming", icon: ShieldCheck },
-			{ label: "Live Support", icon: Headset },
-			{ label: "Help Center", icon: HelpCircle },
-			{ label: "Community", icon: MessageSquare },
-		],
-	},
-];
-
-export default function SideBar() {
-	const [isCollapsed, setIsCollapsed] = useState(false);
+/**
+ * Sidebar — tablet & up (hidden on mobile, where BottomNav takes over).
+ *
+ * Controlled by App's single `sidebarOpen` state:
+ *  - Laptop & up (>= 1024px): pushes content. Open = 260px, closed = 72px rail.
+ *  - Tablet (768px – 1023px): the 72px rail stays in the flow, and
+ *    opening it overlays the expanded 260px panel on top of the content with a
+ *    dark backdrop, so the content never shifts or resizes.
+ */
+export default function SideBar({ open, isOverlay, onToggle, onClose }) {
+	const isCollapsed = !open;
 	const [expandedMenus, setExpandedMenus] = useState({});
 
 	// Close accordion menus when sidebar collapses to prevent awkward layouts
@@ -94,14 +23,10 @@ export default function SideBar() {
 		}
 	}, [isCollapsed]);
 
-	const toggleSidebar = () => {
-		setIsCollapsed(!isCollapsed);
-	};
-
 	const toggleAccordion = (label) => {
 		if (isCollapsed) {
 			// If collapsed, clicking an accordion parent opens the sidebar first
-			setIsCollapsed(false);
+			onToggle();
 			setExpandedMenus({ [label]: true });
 		} else {
 			setExpandedMenus((prev) => ({
@@ -109,6 +34,11 @@ export default function SideBar() {
 				[label]: !prev[label],
 			}));
 		}
+	};
+
+	// In overlay mode, navigating should dismiss the panel
+	const handleNavigate = () => {
+		if (isOverlay) onClose();
 	};
 
 	const NavItem = ({ item, isSubItem = false }) => {
@@ -144,13 +74,15 @@ export default function SideBar() {
 		);
 
 		// If sidebar is collapsed, wrap in a DaisyUI tooltip
-		const buttonClass = `btn btn-ghost w-full font-normal hover:bg-base-content/10 text-base-content/80 hover:text-base-content transition-all duration-200 
-      ${isCollapsed ? "px-0 h-12 w-12 rounded-xl mx-auto" : "px-3 h-11 justify-start rounded-lg"} 
+		const buttonClass = `btn btn-ghost w-full font-normal hover:bg-base-content/10 text-base-content/80 hover:text-base-content transition-all duration-200
+      ${isCollapsed ? "px-0 h-12 w-12 rounded-xl mx-auto" : "px-3 h-11 justify-start rounded-lg"}
       ${isSubItem ? "min-h-0 h-10 mt-1 bg-base-300/50" : ""}`;
 
 		const InteractiveElement = item.path ? (
 			<NavLink
 				to={item.path}
+				onClick={handleNavigate}
+				aria-label={isCollapsed ? item.label : undefined}
 				className={({ isActive }) =>
 					isActive ? `${buttonClass} bg-base-content/15 text-base-content` : buttonClass
 				}
@@ -159,7 +91,10 @@ export default function SideBar() {
 			</NavLink>
 		) : (
 			<button
+				type="button"
 				onClick={() => (hasSubItems ? toggleAccordion(item.label) : null)}
+				aria-label={isCollapsed ? item.label : undefined}
+				aria-expanded={hasSubItems ? !!isExpanded : undefined}
 				className={buttonClass}
 			>
 				{itemContent}
@@ -196,77 +131,83 @@ export default function SideBar() {
 	};
 
 	return (
-		<aside
-			data-theme="dim"
-			className={`bg-base-200 border-r border-base-content/5 flex flex-col h-screen transition-all duration-300 ease-in-out z-20 shrink-0 font-sans text-base-content
-        ${isCollapsed ? "w-[72px]" : "w-[260px]"}`}
-		>
-			{/* Header / Brand Area */}
-			<div className="h-16 flex items-center px-4 border-b border-base-content/5 shrink-0">
-				<button
-					onClick={toggleSidebar}
-					className="btn btn-ghost btn-sm btn-square text-base-content/70 hover:text-base-content hover:bg-base-content/10"
-				>
-					<MenuIcon size={20} />
-				</button>
-
-				<div
-					className={`ml-3 font-bold text-lg tracking-wide flex items-center gap-2 transition-all duration-300 whitespace-nowrap overflow-hidden
-          ${isCollapsed ? "opacity-0 w-0" : "opacity-100 w-auto"}`}
-				>
-					<Gamepad2 size={24} className="text-primary" />
-					BoardBet
-				</div>
-			</div>
-
-			{/* Scrollable Navigation */}
-			<nav className="flex-1 overflow-y-auto overflow-x-hidden p-3 custom-scrollbar">
-				{MENU_CONFIG.map((section, idx) => (
-					<React.Fragment key={section.id}>
-						{/* Section Divider (Skip for first item) */}
-						{idx > 0 && (
-							<div
-								className={`h-[1px] bg-base-content/10 my-3 mx-auto transition-all duration-300 ${isCollapsed ? "w-8" : "w-full"}`}
-							/>
-						)}
-
-						{/* Section Title */}
-						{section.title && (
-							<div
-								className={`text-xs font-bold text-base-content/40 tracking-wider mb-2 transition-all duration-300 whitespace-nowrap
-                ${isCollapsed ? "opacity-0 h-0 overflow-hidden m-0" : "opacity-100 px-3 mt-4"}`}
-							>
-								{section.title}
-							</div>
-						)}
-
-						{/* Section Items */}
-						<ul className="flex flex-col m-0 p-0 w-full items-center">
-							{section.items.map((item, itemIdx) => (
-								<NavItem key={itemIdx} item={item} />
-							))}
-						</ul>
-					</React.Fragment>
-				))}
-				<div className="h-10 shrink-0" /> {/* Bottom padding */}
-			</nav>
-
-			{/* Injecting scrollbar styles to hide the visual scrollbar while keeping scroll functionality */}
-			<style
-				dangerouslySetInnerHTML={{
-					__html: `
-        /* Hide scrollbar for Chrome, Safari and Opera */
-        .custom-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        /* Hide scrollbar for IE, Edge and Firefox */
-        .custom-scrollbar {
-          -ms-overflow-style: none;  /* IE and Edge */
-          scrollbar-width: none;  /* Firefox */
-        }
-      `,
-				}}
+		<>
+			{/* Layout spacer: reserves space in the flex row. Always the 72px rail
+			    width on tablet; on laptop & up it follows the sidebar width so the
+			    content is pushed. */}
+			<div
+				aria-hidden="true"
+				className={`hidden md:block shrink-0 w-[72px] lg:transition-[width] lg:duration-300 ${open ? "lg:w-[260px]" : ""}`}
 			/>
-		</aside>
+
+			{/* Backdrop — tablet overlay mode only */}
+			<div
+				aria-hidden="true"
+				onClick={onClose}
+				className={`hidden md:block lg:hidden fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+			/>
+
+			<aside
+				id="app-sidebar"
+				data-theme="dim"
+				aria-label="Main navigation"
+				className={`hidden md:flex fixed inset-y-0 left-0 z-50 bg-base-200 border-r border-base-content/5 flex-col h-dvh transition-all duration-300 ease-in-out font-sans text-base-content
+        ${isCollapsed ? "w-[72px]" : "w-[260px] max-w-[85vw] shadow-2xl lg:shadow-none"}`}
+			>
+				{/* Header / Brand Area */}
+				<div className="h-16 flex items-center px-4 border-b border-base-content/5 shrink-0">
+					<button
+						type="button"
+						onClick={onToggle}
+						aria-label={open ? "Collapse sidebar" : "Expand sidebar"}
+						aria-expanded={open}
+						aria-controls="app-sidebar"
+						className="btn btn-ghost btn-square w-10 h-10 min-h-0 text-base-content/70 hover:text-base-content hover:bg-base-content/10"
+					>
+						<MenuIcon size={20} />
+					</button>
+
+					<div
+						className={`ml-3 font-bold text-lg tracking-wide flex items-center gap-2 transition-all duration-300 whitespace-nowrap overflow-hidden
+          ${isCollapsed ? "opacity-0 w-0" : "opacity-100 w-auto"}`}
+					>
+						<Gamepad2 size={24} className="text-primary" />
+						BoardBet
+					</div>
+				</div>
+
+				{/* Scrollable Navigation */}
+				<nav className="flex-1 overflow-y-auto overflow-x-hidden p-3 custom-scrollbar">
+					{MENU_CONFIG.map((section, idx) => (
+						<React.Fragment key={section.id}>
+							{/* Section Divider (Skip for first item) */}
+							{idx > 0 && (
+								<div
+									className={`h-[1px] bg-base-content/10 my-3 mx-auto transition-all duration-300 ${isCollapsed ? "w-8" : "w-full"}`}
+								/>
+							)}
+
+							{/* Section Title */}
+							{section.title && (
+								<div
+									className={`text-xs font-bold text-base-content/40 tracking-wider mb-2 transition-all duration-300 whitespace-nowrap
+                ${isCollapsed ? "opacity-0 h-0 overflow-hidden m-0" : "opacity-100 px-3 mt-4"}`}
+								>
+									{section.title}
+								</div>
+							)}
+
+							{/* Section Items */}
+							<ul className="flex flex-col m-0 p-0 w-full items-center">
+								{section.items.map((item, itemIdx) => (
+									<NavItem key={itemIdx} item={item} />
+								))}
+							</ul>
+						</React.Fragment>
+					))}
+					<div className="h-10 shrink-0" /> {/* Bottom padding */}
+				</nav>
+			</aside>
+		</>
 	);
 }

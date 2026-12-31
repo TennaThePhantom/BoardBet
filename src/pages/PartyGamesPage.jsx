@@ -7,7 +7,7 @@ import FAQPartyGames from "../components/FAQComponents/FAQPartyGames";
 import Footer from "../layout/Footer";
 const PartyGamesPage = () => {
 	return (
-		<main className="flex-1 overflow-y-auto space-y-8 p-4">
+		<main className="flex-1 min-w-0 space-y-6 md:space-y-8 md:p-2 lg:p-4">
 			<GamesPageHeader
 				title="Party Games"
 				description="Gather your friends for laughs and chaos. Explore hidden-role, drawing, trivia and word games built for big groups and game night."

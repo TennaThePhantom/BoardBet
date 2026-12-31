@@ -150,20 +150,6 @@ export default function BoardBetOriginals() {
 				})}
 			</div>
 
-			{/* Scrollbar hidden styles */}
-			<style
-				dangerouslySetInnerHTML={{
-					__html: `
-            .custom-scrollbar::-webkit-scrollbar {
-              display: none;
-            }
-            .custom-scrollbar {
-              -ms-overflow-style: none;
-              scrollbar-width: none;
-            }
-          `,
-				}}
-			/>
 		</div>
 	);
 }

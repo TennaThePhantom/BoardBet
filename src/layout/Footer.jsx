@@ -9,12 +9,12 @@ import {
 export default function Footer() {
 	return (
 		<footer
-			className="w-full bg-base-200 pt-12 pb-8 border-t border-base-content/5 z-10"
+			className="w-full bg-base-200 pt-8 md:pt-12 pb-8 border-t border-base-content/5 z-10"
 			data-theme="dim"
 		>
-			<div className="max-w-7xl mx-auto px-6 lg:px-12">
+			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 				{/* Top Section: Link Columns */}
-				<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-12">
+				<div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-x-4 gap-y-8 sm:gap-8 mb-10 md:mb-12">
 					{/* Column 1 */}
 					<div className="flex flex-col space-y-3">
 						<h4 className="text-white font-semibold text-sm mb-1">
@@ -266,7 +266,7 @@ export default function Footer() {
 					</div>
 
 					{/* Legal Text block */}
-					<div className="text-[11px] text-base-content/50 max-w-4xl space-y-3 leading-relaxed">
+					<div className="text-[11px] text-base-content/50 max-w-4xl space-y-3 leading-relaxed break-words">
 						<p>
 							BoardBet is owned and operated by Sweepsteaks Limited,
 							registration number HE436222, registered address 7 Patrikiou

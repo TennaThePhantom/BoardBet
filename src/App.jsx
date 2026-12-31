@@ -1,6 +1,8 @@
 // src/App.jsx
+import { useEffect, useState, useCallback, useSyncExternalStore } from "react";
 import { Routes, Route } from "react-router-dom";
 import SideBar from "./layout/Sidebar";
+import BottomNav from "./layout/BottomNav";
 import Navbar from "./layout/Navbar";
 import Home from "./pages/HomePage";
 import NewReleasesPage from "./pages/NewReleasesPage";
@@ -14,20 +16,70 @@ import StrategyGamesPage from "./pages/StrategyGamesPage";
 import PartyGamesPage from "./pages/PartyGamesPage";
 import Footer from "./layout/Footer";
 
-function App() {
-	return (
-		<div className="flex min-h-screen bg-base-300" data-theme="dim">
-			{/* Sidebar — make it sticky so it stays put while scrolling */}
-			<div className="sticky top-0 h-screen shrink-0">
-				<SideBar />
-			</div>
+// Matches Tailwind's `lg` breakpoint. Laptop & up (>= 1024px): the sidebar
+// pushes content. Tablet (768px - 1023px): it overlays with a backdrop.
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
-			{/* Main content column — grows and scrolls with the page */}
-			<div className="flex-1 flex flex-col min-w-0">
+function useMediaQuery(query) {
+	return useSyncExternalStore(
+		(cb) => {
+			const mql = window.matchMedia(query);
+			mql.addEventListener("change", cb);
+			return () => mql.removeEventListener("change", cb);
+		},
+		() => window.matchMedia(query).matches,
+	);
+}
+
+function App() {
+	const isDesktop = useMediaQuery(DESKTOP_QUERY);
+	const isOverlay = !isDesktop;
+
+	// Single source of truth for the sidebar across breakpoints:
+	//  - laptop/desktop: open = expanded (pushes), closed = 72px rail
+	//  - tablet: open = overlay panel + backdrop, closed = 72px rail
+	//  - mobile: ignored (BottomNav is used instead)
+	const [sidebarOpen, setSidebarOpen] = useState(isDesktop);
+	const toggleSidebar = useCallback(() => setSidebarOpen((o) => !o), []);
+	const closeSidebar = useCallback(() => setSidebarOpen(false), []);
+
+	// Reset to the breakpoint's default whenever we cross it (open on desktop,
+	// closed in overlay mode) — adjusted during render, not in an effect.
+	const [prevIsDesktop, setPrevIsDesktop] = useState(isDesktop);
+	if (prevIsDesktop !== isDesktop) {
+		setPrevIsDesktop(isDesktop);
+		setSidebarOpen(isDesktop);
+	}
+
+	// Overlay mode: Escape closes, and lock background scroll while open
+	const overlayOpen = isOverlay && sidebarOpen;
+	useEffect(() => {
+		if (!overlayOpen) return;
+		const onKey = (e) => e.key === "Escape" && closeSidebar();
+		document.addEventListener("keydown", onKey);
+		document.body.classList.add("overflow-hidden");
+		return () => {
+			document.removeEventListener("keydown", onKey);
+			document.body.classList.remove("overflow-hidden");
+		};
+	}, [overlayOpen, closeSidebar]);
+
+	return (
+		<div className="flex min-h-dvh bg-base-300" data-theme="dim">
+			<SideBar
+				open={sidebarOpen}
+				isOverlay={isOverlay}
+				onToggle={toggleSidebar}
+				onClose={closeSidebar}
+			/>
+
+			{/* Main content column — min-w-0 lets it shrink instead of overflowing.
+			    Bottom padding on mobile keeps content clear of the fixed BottomNav. */}
+			<div className="flex-1 flex flex-col min-w-0 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
 				<Navbar />
 
-				<main className="flex-1">
-					<div className="p-6 space-y-6">
+				<main className="flex-1 min-w-0">
+					<div className="p-3 sm:p-4 lg:p-6 space-y-6">
 						<Routes>
 							<Route path="/" element={<Home />} />
 							<Route path="/new-releases" element={<NewReleasesPage />} />
@@ -45,6 +97,8 @@ function App() {
 
 				<Footer />
 			</div>
+
+			<BottomNav />
 		</div>
 	);
 }
