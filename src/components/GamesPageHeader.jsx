@@ -20,6 +20,7 @@ export default function GamesPageHeader({
 			<div className="absolute inset-y-0 right-0 w-full lg:w-1/2 pointer-events-none select-none">
 				<img
 					src={imageUrl}
+					decoding="async"
 					alt=""
 					aria-hidden="true"
 					className="w-full h-full object-cover object-right"

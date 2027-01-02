@@ -1,20 +1,29 @@
 // src/App.jsx
-import { useEffect, useState, useCallback, useSyncExternalStore } from "react";
-import { Routes, Route } from "react-router-dom";
+import {
+	lazy,
+	Suspense,
+	useCallback,
+	useEffect,
+	useState,
+	useSyncExternalStore,
+} from "react";
+import { Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import SideBar from "./layout/Sidebar";
 import BottomNav from "./layout/BottomNav";
 import Navbar from "./layout/Navbar";
-import Home from "./pages/HomePage";
-import NewReleasesPage from "./pages/NewReleasesPage";
-import ClassicGamesPage from "./pages/ClassicGamesPage";
-import BoardBetOriginalsPage from "./pages/BoardBetOriginalsPage";
-import OnlyOnBoardBetPage from "./pages/OnlyOnBoardBetPage";
-import HasbroGamesPage from "./pages/HasbroGamesPage";
-import CardGamesPage from "./pages/CardGamesPage";
-import DiceGamesPage from "./pages/DiceGamesPage";
-import StrategyGamesPage from "./pages/StrategyGamesPage";
-import PartyGamesPage from "./pages/PartyGamesPage";
 import Footer from "./layout/Footer";
+
+// Each page's code is only downloaded when it's visited
+const Home = lazy(() => import("./pages/HomePage"));
+const NewReleasesPage = lazy(() => import("./pages/NewReleasesPage"));
+const ClassicGamesPage = lazy(() => import("./pages/ClassicGamesPage"));
+const BoardBetOriginalsPage = lazy(() => import("./pages/BoardBetOriginalsPage"));
+const OnlyOnBoardBetPage = lazy(() => import("./pages/OnlyOnBoardBetPage"));
+const HasbroGamesPage = lazy(() => import("./pages/HasbroGamesPage"));
+const CardGamesPage = lazy(() => import("./pages/CardGamesPage"));
+const DiceGamesPage = lazy(() => import("./pages/DiceGamesPage"));
+const StrategyGamesPage = lazy(() => import("./pages/StrategyGamesPage"));
+const PartyGamesPage = lazy(() => import("./pages/PartyGamesPage"));
 
 // Matches Tailwind's `lg` breakpoint. Laptop & up (>= 1024px): the sidebar
 // pushes content. Tablet (768px - 1023px): it overlays with a backdrop.
@@ -64,6 +73,13 @@ function App() {
 		};
 	}, [overlayOpen, closeSidebar]);
 
+	// Start new pages at the top; back/forward keeps the browser's position
+	const { pathname } = useLocation();
+	const navigationType = useNavigationType();
+	useEffect(() => {
+		if (navigationType !== "POP") window.scrollTo(0, 0);
+	}, [pathname, navigationType]);
+
 	return (
 		<div className="flex min-h-dvh bg-base-300" data-theme="dim">
 			<SideBar
@@ -80,18 +96,20 @@ function App() {
 
 				<main className="flex-1 min-w-0">
 					<div className="p-3 sm:p-4 lg:p-6 space-y-6">
-						<Routes>
-							<Route path="/" element={<Home />} />
-							<Route path="/new-releases" element={<NewReleasesPage />} />
-							<Route path="/classic-games" element={<ClassicGamesPage />} />
-							<Route path="/boardbet-originals" element={<BoardBetOriginalsPage />} />
-							<Route path="/only-on-boardbet" element={<OnlyOnBoardBetPage />} />
-							<Route path="/hasbro-games" element={<HasbroGamesPage />} />
-							<Route path="/card-games" element={<CardGamesPage />} />
-							<Route path="/dice-games" element={<DiceGamesPage />} />
-							<Route path="/strategy-games" element={<StrategyGamesPage />} />
-							<Route path="/party-games" element={<PartyGamesPage />} />
-						</Routes>
+						<Suspense fallback={<div className="min-h-dvh" />}>
+							<Routes>
+								<Route path="/" element={<Home />} />
+								<Route path="/new-releases" element={<NewReleasesPage />} />
+								<Route path="/classic-games" element={<ClassicGamesPage />} />
+								<Route path="/boardbet-originals" element={<BoardBetOriginalsPage />} />
+								<Route path="/only-on-boardbet" element={<OnlyOnBoardBetPage />} />
+								<Route path="/hasbro-games" element={<HasbroGamesPage />} />
+								<Route path="/card-games" element={<CardGamesPage />} />
+								<Route path="/dice-games" element={<DiceGamesPage />} />
+								<Route path="/strategy-games" element={<StrategyGamesPage />} />
+								<Route path="/party-games" element={<PartyGamesPage />} />
+							</Routes>
+						</Suspense>
 					</div>
 				</main>
 

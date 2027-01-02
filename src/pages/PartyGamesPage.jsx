@@ -2,6 +2,7 @@ import React from "react";
 import GamesPageHeader from "../components/GamesPageHeader";
 import SearchBar from "../components/Searchbar";
 import GamesGrid from "../components/GamesGrid";
+import { getPageTiers } from "../data/gamesByPage";
 import BoardGameLeaderboard from "../components/BoardGameLeaderboard";
 import FAQPartyGames from "../components/FAQComponents/FAQPartyGames";
 import Footer from "../layout/Footer";
@@ -14,7 +15,7 @@ const PartyGamesPage = () => {
 				imageUrl={"/party_games_page_image.webp"}
 			/>
 			<SearchBar/>
-			<GamesGrid/>
+			<GamesGrid tiers={getPageTiers("party-games")} />
 			<BoardGameLeaderboard/>
 			<FAQPartyGames/>
 		</main>

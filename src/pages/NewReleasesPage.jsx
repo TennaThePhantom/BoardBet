@@ -2,6 +2,7 @@ import React from "react";
 import GamesPageHeader from "../components/GamesPageHeader";
 import SearchBar from "../components/Searchbar";
 import GamesGrid from "../components/GamesGrid";
+import { getPageTiers } from "../data/gamesByPage";
 import BoardGameLeaderboard from "../components/BoardGameLeaderboard";
 import NewReleasesFAQ from "../components/FAQComponents/newReleasesFAQ";
 import Footer from "../layout/Footer";
@@ -11,10 +12,10 @@ const NewReleasesPage = () => {
 			<GamesPageHeader
 				title="New Releases"
 				description="Discover the latest board games that have just hit the market! Explore new releases from top developers and find your next favorite game."
-				imageUrl={"/new_releases_page_image.jpeg"}
+				imageUrl={"/new_releases_page_image.webp"}
 			/>
 			<SearchBar/>
-			<GamesGrid/>
+			<GamesGrid tiers={getPageTiers("new-releases")} />
 			<BoardGameLeaderboard/>
 			<NewReleasesFAQ/>
 		</main>

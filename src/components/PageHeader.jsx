@@ -27,6 +27,7 @@ export default function PageHeader({
 
 				<img
 					src={imageUrl}
+					decoding="async"
 					alt={`${title} banner`}
 					className="h-full w-full object-cover object-left md:object-center"
 				/>

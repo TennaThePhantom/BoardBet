@@ -2,6 +2,7 @@ import React from "react";
 import GamesPageHeader from "../components/GamesPageHeader";
 import SearchBar from "../components/Searchbar";
 import GamesGrid from "../components/GamesGrid";
+import { originalsTiers } from "../data/boardBetOriginals";
 import BoardGameLeaderboard from "../components/BoardGameLeaderboard";
 import FAQBoardBetOriginals from "../components/FAQComponents/FAQBoardBetOriginals";
 import Footer from "../layout/Footer";
@@ -14,7 +15,7 @@ const BoardBetOriginalsPage = () => {
 				imageUrl={"/board_bet_originals_page_image.webp"}
 			/>
 			<SearchBar/>
-			<GamesGrid/>
+			<GamesGrid tiers={originalsTiers} initialCount={28} step={13} />
 			<BoardGameLeaderboard/>
 			<FAQBoardBetOriginals/>
 		</main>

@@ -252,6 +252,16 @@ export default function Footer() {
 						© 2026 BoardBet | All Rights Reserved.
 					</p>
 
+					{/* Data attribution */}
+					<a
+						href="https://boardgamegeek.com"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="text-sm font-semibold text-base-content/80 hover:text-white transition-colors flex items-center gap-1.5"
+					>
+						Powered by BoardGameGeek <ExternalLink size={14} />
+					</a>
+
 					{/* Certification Badge */}
 					<div className="flex items-center gap-2 border border-base-content/20 rounded px-3 py-1.5 opacity-80 select-none">
 						<ShieldCheck size={20} className="text-white" />
